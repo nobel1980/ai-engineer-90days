@@ -1,8 +1,11 @@
 import functools
+import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from typing import ParamSpec, TypeVar
+
+logger = logging.getLogger("llm_router.telemetry")
 
 P = ParamSpec("P")
 R = TypeVar("R")
@@ -16,7 +19,7 @@ def measure_latency(func: Callable[P, R]) -> Callable[P, R]:
         start = time.perf_counter()
         result = func(*args, **kwargs)
         elapsed_ms = (time.perf_counter() - start) * 1000
-        print(f"[Telemetry] {func.__name__} completed in {elapsed_ms:.2f} ms")
+        logger.info("%s completed in %.2f ms", func.__name__, elapsed_ms)
         return result
 
     return wrapper
@@ -34,8 +37,16 @@ def retry_on_error(max_attempts: int = 3) -> Callable[[Callable[P, R]], Callable
                     return func(*args, **kwargs)
                 except RuntimeError as exc:
                     last_exc = exc
-                    print(f"[Retry {attempt}/{max_attempts}] {func.__name__} failed: {exc}")
-            raise RuntimeError(f"{func.__name__} failed after {max_attempts} attempts") from last_exc
+                    logger.warning(
+                        "Retry %d/%d for %s failed: %s",
+                        attempt,
+                        max_attempts,
+                        func.__name__,
+                        exc,
+                    )
+            raise RuntimeError(
+                f"{func.__name__} failed after {max_attempts} attempts"
+            ) from last_exc
 
         return wrapper
 
@@ -43,12 +54,12 @@ def retry_on_error(max_attempts: int = 3) -> Callable[[Callable[P, R]], Callable
 
 
 @contextmanager
-def trace_span(span_name: str):
+def trace_span(span_name: str) -> Iterator[None]:
     """Context manager for grouping multi-step agent or API operations."""
-    print(f"--> Entering span: {span_name}")
+    logger.info("Entering span: %s", span_name)
     start = time.perf_counter()
     try:
         yield
     finally:
         elapsed_ms = (time.perf_counter() - start) * 1000
-        print(f"<-- Exiting span: {span_name} ({elapsed_ms:.2f} ms)")
+        logger.info("Exiting span: %s (%.2f ms)", span_name, elapsed_ms)
