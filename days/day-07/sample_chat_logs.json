@@ -1,0 +1,10 @@
+[
+  {"id": "c1", "channel": "whatsapp", "topic": "passport_status", "response_time_ms": 420, "escalated": false},
+  {"id": "c2", "channel": "whatsapp", "topic": "visa_demand", "response_time_ms": 680, "escalated": false},
+  {"id": "c3", "channel": "messenger", "topic": "passport_status", "response_time_ms": 510, "escalated": false},
+  {"id": "c4", "channel": "whatsapp", "topic": "medical_report", "response_time_ms": 1450, "escalated": true},
+  {"id": "c5", "channel": "web", "topic": "office_hours", "response_time_ms": 210, "escalated": false},
+  {"id": "c6", "channel": "instagram", "topic": "visa_demand", "response_time_ms": 890, "escalated": false},
+  {"id": "c7", "channel": "whatsapp", "topic": "passport_status", "response_time_ms": 390, "escalated": false},
+  {"id": "c8", "channel": "messenger", "topic": "payment_receipt", "response_time_ms": 1920, "escalated": true}
+]
