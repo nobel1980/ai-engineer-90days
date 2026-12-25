@@ -9,21 +9,42 @@ app = FastAPI(
 )
 
 CANDIDATES: list[dict[str, Any]] = [
-    {"id": 101, "name": "Rahim Uddin", "trade": "welder", "country": "saudi_arabia", "status": "verified"},
-    {"id": 102, "name": "Karim Mia", "trade": "electrician", "country": "uae", "status": "medical_pending"},
+    {
+        "id": 101,
+        "name": "Rahim Uddin",
+        "trade": "welder",
+        "country": "saudi_arabia",
+        "status": "verified",
+    },
+    {
+        "id": 102,
+        "name": "Karim Mia",
+        "trade": "electrician",
+        "country": "uae",
+        "status": "medical_pending",
+    },
     {"id": 103, "name": "Sajib Hasan", "trade": "welder", "country": "qatar", "status": "verified"},
-    {"id": 104, "name": "Nusrat Jahan", "trade": "nurse", "country": "saudi_arabia", "status": "verified"},
+    {
+        "id": 104,
+        "name": "Nusrat Jahan",
+        "trade": "nurse",
+        "country": "saudi_arabia",
+        "status": "verified",
+    },
 ]
+
 
 # 1. Root welcome endpoint
 @app.get("/")
 def root() -> dict[str, str]:
     return {"service": "ai-engineer-90days-api", "docs": "/docs"}
 
+
 # 2. Health check endpoint
 @app.get("/health")
 def health_check() -> dict[str, str]:
     return {"status": "ok", "day": "08"}
+
 
 # 3. Query parameters with optional filtering & pagination
 @app.get("/candidates")
@@ -39,6 +60,7 @@ def list_candidates(
         results = [c for c in results if c["country"].lower() == country.lower()]
     return {"count": len(results[:limit]), "items": results[:limit]}
 
+
 # 4. Typed path parameter + HTTPException (404)
 @app.get("/candidates/{candidate_id}")
 def get_candidate(candidate_id: int) -> dict[str, Any]:
@@ -46,6 +68,7 @@ def get_candidate(candidate_id: int) -> dict[str, Any]:
     if candidate is None:
         raise HTTPException(status_code=404, detail=f"Candidate {candidate_id} not found")
     return candidate
+
 
 # 5. Path + query parameter simulating channel routing check
 @app.get("/channels/{channel_name}/status")
