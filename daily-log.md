@@ -33,8 +33,8 @@
 | **04** | 2026-12-21 | OOP, dataclasses, typing, decorators | Typed mini-library with docstrings; 20 target companies added to Job Tracker. | [`day-04`](./days/day-04) | 6 | ✅ Done |
 | **05** | 2026-12-22 | HTTP, `httpx` and `async/await` | Async script with retries and logging; applied to 3 roles. | [`day-05`](./days/day-05) | 6 | ✅ Done |
 | **06** | 2026-12-23 | Testing and code quality (`pytest`, `ruff`) | Library with 80%+ test coverage; messaged 5 ex-colleagues (Fareast, Genex, a2i). | [`day-06`](./days/day-06) | 6 | ✅ Done |
-| **07** | 2026-12-24 | Week 1 mini project: CLI log analyzer | CLI tool pushed to GitHub with tests; weekly review & 3 applications. | [`day-07`](./days/day-07) | 6 | 🔄 In Progress |
-| **08** | 2026-12-25 | FastAPI: first endpoints (light day) | Hello API with 5 endpoints; applied to 3 roles on bdjobs & LinkedIn BD. | [`day-08`](./days/day-08) | 4 | ⬜ Not started |
+| **07** | 2026-12-24 | Week 1 mini project: CLI log analyzer | CLI tool pushed to GitHub with tests; weekly review & 3 applications. | [`day-07`](./days/day-07) | 6 | ✅ Done |
+| **08** | 2026-12-25 | FastAPI: first endpoints (light day) | Hello API with 5 endpoints; applied to 3 roles on bdjobs & LinkedIn BD. | [`day-08`](./days/day-08) | 4 | 🔄 In Progress |
 | **09** | 2026-12-26 | Pydantic models and validation | Validated API with typed models & `/health` endpoint; 3 remote applications. | [`day-09`](./days/day-09) | 6 | ⬜ Not started |
 | **10** | 2026-12-27 | Databases: SQLAlchemy with Postgres | CRUD API on Postgres with Alembic migrations; 3 applications & 2 recruiter DMs. | [`day-10`](./days/day-10) | 6 | ⬜ Not started |
 | **11** | 2026-12-28 | Auth, webhooks and background tasks | Signed-webhook endpoint (HMAC) with tests; posted plan on LinkedIn. | [`day-11`](./days/day-11) | 6 | ⬜ Not started |
