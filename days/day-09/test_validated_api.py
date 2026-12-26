@@ -36,12 +36,12 @@ def test_create_candidate_normalizes_phone_and_passport() -> None:
     assert data["trade"] == "welder"
 
 
-def test_rejects_underage_saudi_visa_and_bad_phone() -> None:
+def test_rejects_invalid_bd_phone_number() -> None:
     payload = {
         "full_name": "Karim Mia",
         "phone": "12345",
         "passport_no": "B9876543",
-        "age": 19,
+        "age": 25,
         "trade": "helper",
         "destination_country": "saudi_arabia",
         "expected_salary_bdt": 45000,
@@ -50,9 +50,22 @@ def test_rejects_underage_saudi_visa_and_bad_phone() -> None:
     assert res.status_code == 422
     body = res.json()
     assert body["error"] == "validation_failed"
-    messages = [item["message"] for item in body["details"]]
-    assert any("Bangladesh mobile number" in m for m in messages)
-    assert any("Minimum age for Saudi Arabia" in m for m in messages)
+    assert "Bangladesh mobile number" in body["details"][0]["message"]
+
+
+def test_rejects_underage_saudi_visa() -> None:
+    payload = {
+        "full_name": "Karim Mia",
+        "phone": "01711223344",
+        "passport_no": "B9876543",
+        "age": 19,
+        "trade": "helper",
+        "destination_country": "saudi_arabia",
+        "expected_salary_bdt": 45000,
+    }
+    res = client.post("/candidates", json=payload)
+    assert res.status_code == 422
+    assert "Minimum age for Saudi Arabia" in res.json()["details"][0]["message"]
 
 
 def test_singapore_requires_medical_clearance() -> None:
