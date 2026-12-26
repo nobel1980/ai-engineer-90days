@@ -12,6 +12,7 @@ dependencies = [
     "fastapi>=0.168.3",
     "httpx>=0.29.0",
     "openai>=3.74.1",
+    "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
     "typer>=0.29.5",
     "uvicorn>=0.58.0",
@@ -39,5 +40,5 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
-pythonpath = ["days/day-04", "days/day-06", "days/day-07", "days/day-08"]
-testpaths = ["days/day-04", "days/day-06", "days/day-07", "days/day-08"]
+pythonpath = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09"]
+testpaths = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09"]
