@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: day10_manpower_postgres
+    environment:
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_pass
+      POSTGRES_DB: manpower_erp
+    ports:
+      - "5433:5432"
+    volumes:
+      - day10_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_user -d manpower_erp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  day10_pgdata:

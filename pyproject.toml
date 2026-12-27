@@ -8,12 +8,15 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "anthropic>=2.23.0",
     "fastapi>=0.168.3",
     "httpx>=0.29.0",
     "openai>=3.74.1",
+    "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.10",
     "typer>=0.29.5",
     "uvicorn>=0.58.0",
 ]
@@ -40,5 +43,5 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
-pythonpath = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09"]
-testpaths = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09"]
+pythonpath = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09", "days/day-10"]
+testpaths = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09", "days/day-10"]
