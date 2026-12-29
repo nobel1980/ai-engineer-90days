@@ -1,0 +1,8 @@
+candidate_id,full_name,phone,trade,country,age,expected_salary_bdt,medical_status,benchmark_salary_bdt,visa_processing_days,salary_diff_bdt,is_deployment_ready
+C001,Rahim Uddin,8801711223344,welder,saudi_arabia,28,65000,cleared,70000,45,-5000,True
+C002,Karim Mia,8801811223344,electrician,uae,32,58000,cleared,60000,30,-2000,True
+C003,Sajib Hasan,8801911223344,welder,saudi_arabia,28,72000,pending,70000,45,2000,False
+C004,Nusrat Jahan,8801611223344,nurse,qatar,26,85000,cleared,80000,35,5000,True
+C005,Tanvir Ahmed,8801511223344,fitter,malaysia,19,48000,cleared,50000,60,-2000,False
+C007,Farhana Akter,8801311223344,nurse,qatar,29,85000,cleared,80000,35,5000,True
+C008,Sohel Rana,8801722334455,pipe_welder,saudi_arabia,31,75000,cleared,70000,45,5000,True

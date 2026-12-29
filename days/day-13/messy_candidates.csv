@@ -1,0 +1,10 @@
+candidate_id,full_name,phone,trade,country,age,expected_salary_bdt,medical_status
+C001,"  rahim uddin ",01711-223344,Welder,Saudi_Arabia,28,65000,cleared
+C002,Karim Mia,+8801811223344,electrician,UAE,32,58000,cleared
+C001,"  rahim uddin ",01711-223344,Welder,Saudi_Arabia,28,65000,cleared
+C003,Sajib Hasan,01911223344,WELDER,saudi_arabia,,72000,pending
+C004,Nusrat Jahan,8801611223344,Nurse,Qatar,26,,cleared
+C005,Tanvir Ahmed,01511223344,Fitter,malaysia,19,48000,cleared
+C006,Mizanur Rahman,invalid-phone,Electrician,uae,35,62000,cleared
+C007,Farhana Akter,01311223344,nurse,QATAR,29,85000,CLEARED
+C008,Sohel Rana,01722334455,Pipe Welder,Saudi Arabia,31,75000,cleared
