@@ -47,5 +47,5 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
-pythonpath = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09", "days/day-10", "days/day-11", "days/day-12", "days/day-13"]
-testpaths = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09", "days/day-10", "days/day-11", "days/day-12", "days/day-13"]
+pythonpath = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09", "days/day-10", "days/day-11", "days/day-12", "days/day-13", "days/day-14"]
+testpaths = ["days/day-04", "days/day-06", "days/day-07", "days/day-08", "days/day-09", "days/day-10", "days/day-11", "days/day-12", "days/day-13", "days/day-14"]
